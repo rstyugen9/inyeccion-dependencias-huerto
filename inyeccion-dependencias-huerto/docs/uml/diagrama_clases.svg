@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 580" font-family="Arial, Helvetica, sans-serif" font-size="13">
+  <defs>
+    <marker id="abierta" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M1,1 L9,5 L1,9" fill="none" stroke="#333"/></marker>
+    <marker id="triangulo" markerWidth="12" markerHeight="12" refX="11" refY="6" orient="auto"><path d="M1,1 L11,6 L1,11 Z" fill="#fff" stroke="#333"/></marker>
+  </defs>
+  <rect width="900" height="580" fill="#fff"/>
+  <text x="450" y="26" text-anchor="middle" font-size="17" font-weight="bold">Diagrama de clases – Inyección de Dependencias</text>
+
+  <!-- Main -->
+  <rect x="30" y="60" width="240" height="100" fill="#fff4d6" stroke="#333"/>
+  <text x="150" y="82" text-anchor="middle" font-weight="bold">Main</text>
+  <text x="150" y="98" text-anchor="middle" font-style="italic" font-size="11">«ensamblador / raíz de composición»</text>
+  <line x1="30" y1="106" x2="270" y2="106" stroke="#333"/>
+  <text x="40" y="126">+ main(args)</text>
+  <text x="40" y="144">- ejecutarCasoDeUso(titulo, repositorio)</text>
+
+  <!-- Servicio -->
+  <rect x="350" y="60" width="300" height="100" fill="#e3f0ff" stroke="#333"/>
+  <text x="500" y="82" text-anchor="middle" font-weight="bold">RegistrarPedidoServicio</text>
+  <text x="500" y="97" text-anchor="middle" font-style="italic" font-size="11">«consumidor»</text>
+  <line x1="350" y1="104" x2="650" y2="104" stroke="#333"/>
+  <text x="360" y="122">- repositorio: RepositorioInventario</text>
+  <text x="360" y="142">+ registrarPedido(cliente, lineas): ResultadoPedido</text>
+
+  <!-- Interfaz -->
+  <rect x="350" y="250" width="300" height="90" fill="#e6f7e6" stroke="#333"/>
+  <text x="500" y="270" text-anchor="middle" font-style="italic" font-size="11">«interfaz» (abstracción)</text>
+  <text x="500" y="286" text-anchor="middle" font-weight="bold">RepositorioInventario</text>
+  <line x1="350" y1="294" x2="650" y2="294" stroke="#333"/>
+  <text x="360" y="312">+ buscarPorCodigo(codigo): Optional&lt;Producto&gt;</text>
+  <text x="360" y="330">+ guardar(producto): void</text>
+
+  <!-- Memoria -->
+  <rect x="60" y="450" width="300" height="70" fill="#fde8e8" stroke="#333"/>
+  <text x="210" y="472" text-anchor="middle" font-weight="bold">RepositorioInventarioMemoria</text>
+  <line x1="60" y1="480" x2="360" y2="480" stroke="#333"/>
+  <text x="70" y="498">- productos: Map&lt;String, Producto&gt;</text>
+  <text x="70" y="514">+ buscarPorCodigo / guardar</text>
+
+  <!-- Archivo -->
+  <rect x="540" y="450" width="300" height="70" fill="#fde8e8" stroke="#333"/>
+  <text x="690" y="472" text-anchor="middle" font-weight="bold">RepositorioInventarioArchivo</text>
+  <line x1="540" y1="480" x2="840" y2="480" stroke="#333"/>
+  <text x="550" y="498">- ruta: Path  (inventario.csv)</text>
+  <text x="550" y="514">+ buscarPorCodigo / guardar</text>
+
+  <!-- Producto -->
+  <rect x="720" y="250" width="160" height="90" fill="#f3f3f3" stroke="#333"/>
+  <text x="800" y="270" text-anchor="middle" font-weight="bold">Producto</text>
+  <line x1="720" y1="278" x2="880" y2="278" stroke="#333"/>
+  <text x="730" y="296">codigo: String</text>
+  <text x="730" y="312">nombre: String</text>
+  <text x="730" y="328">existencia: int</text>
+
+  <!-- Relaciones -->
+  <!-- Main crea e inyecta en servicio -->
+  <line x1="270" y1="110" x2="350" y2="110" stroke="#333" stroke-dasharray="6,4" marker-end="url(#abierta)"/>
+  <text x="310" y="102" text-anchor="middle" font-size="11">inyecta</text>
+  <!-- Servicio usa interfaz -->
+  <line x1="500" y1="160" x2="500" y2="250" stroke="#333" marker-end="url(#abierta)"/>
+  <text x="510" y="210" font-size="11">usa (constructor)</text>
+  <!-- Realizaciones -->
+  <line x1="210" y1="450" x2="420" y2="340" stroke="#333" stroke-dasharray="6,4" marker-end="url(#triangulo)"/>
+  <line x1="690" y1="450" x2="580" y2="340" stroke="#333" stroke-dasharray="6,4" marker-end="url(#triangulo)"/>
+  <!-- Interfaz usa Producto -->
+  <line x1="650" y1="295" x2="720" y2="295" stroke="#333" stroke-dasharray="6,4" marker-end="url(#abierta)"/>
+  <!-- Main crea implementaciones -->
+  <polyline points="100,160 100,420 140,420 140,450" fill="none" stroke="#333" stroke-dasharray="6,4" marker-end="url(#abierta)"/>
+  <text x="108" y="300" font-size="11">crea</text>
+  <polyline points="230,160 230,400 780,400 780,450" fill="none" stroke="#333" stroke-dasharray="6,4" marker-end="url(#abierta)"/>
+  <text x="238" y="392" font-size="11">crea</text>
+
+  <!-- Leyenda -->
+  <text x="30" y="560" font-size="11">Línea punteada con triángulo = implementa; línea punteada con flecha = crea / depende; línea sólida con flecha = usa.</text>
+</svg>
